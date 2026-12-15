@@ -1,0 +1,23 @@
+# 0. cluster: nothing here (kubectl uses your current context)
+apiVersion: apps/v1
+kind: Deployment
+metadata:                         # 2a. the Deployment
+  name: my-taxi-deployment
+  namespace: my-ml-taxi      # 1. which namespace (created by namespace.yaml)
+  labels:
+    app: my-taxi-app
+spec:
+  replicas: 2                     # 2b. how many pods
+  selector:                       # 2c. FIND pods with this label
+    matchLabels:
+      app: my-taxi-app
+  template:                       # 2d. POD definition (inside the Deployment)
+    metadata:
+      labels:
+        app: my-taxi-app          #     PUT this label on each pod (= 2c)
+    spec:
+      containers:                 #     what runs in each pod
+        - name: api
+          image: yyz.ocir.io/<namespace>/duration-api:v1
+          ports:
+            - containerPort: 8000
