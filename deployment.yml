@@ -1,5 +1,5 @@
 # 0. cluster: nothing here (kubectl uses your current context)
-apiVersion: v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:                         # 2a. the Deployment
   name: my-taxi-deployment
